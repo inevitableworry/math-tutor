@@ -14,11 +14,11 @@ In this repository's Settings → Pages, choose Deploy from a branch, main, / (r
 - For division of fractions use the ÷ symbol or spaces around the division operator (1/2 ÷ 3/4).
 - For a personalized welcome, enter a first name in Settings; it is not published or sent to a server. A URL fragment of the form #name=YourName initializes a name on a new browser.
 
-## Optional language model
-Enable AI downloads the quantized SmolLM2 135M Instruct model from Hugging Face and loads Transformers.js from jsDelivr. Inference is in a browser Web Worker using WASM. The download can be substantial and inference slow. The built-in math engine does not depend on it. Unrecognized questions can be sent to the local model when enabled; generated explanations are not verified and may be wrong. Review them with a teacher or caregiver. No claim of full curriculum coverage or safety filtering.
+## Local language model
+The tutor automatically starts loading the 8-bit SmolLM2 135M Instruct model from Hugging Face using Transformers.js 3.8.1. The weights are approximately 136 MB, plus runtime and tokenizer files. Browser caching is enabled. The model runs in a dedicated Web Worker on CPU/WASM. Data Saver disables automatic loading; the Local model dialog provides progress, cancel, retry, and an off switch. The math engine remains available during download or on devices that cannot run the model. Open-ended questions use the model; supported calculations use the built-in solver. Model output is not independently verified. The model is not a substitute for a teacher and is not a guaranteed child-safety filter. No weights are committed to this repository; they are downloaded from Hugging Face.
 
 ## Privacy
-Chat, settings and practice totals use localStorage; there is no account or analytics code. The optional model uses third-party downloads; the model runs locally. On shared devices, use Settings to erase chat and progress. Personalization is device-local. The site itself is public when GitHub Pages is enabled.
+Chat, settings and practice totals use localStorage; there is no account or analytics code. The local model uses third-party downloads; the model runs locally. On shared devices, use Settings to erase chat and progress. Personalization is device-local. The site itself is public when GitHub Pages is enabled.
 
 ## Validation
-The JavaScript math engine passed 15 sample numerical checks, including fraction division, linear equations, proportions, exponent precedence, rounding and geometry. Browser UI and optional model inference still require end-to-end testing on a device.
+The JavaScript math engine passed 15 sample numerical checks, including fraction division, linear equations, proportions, exponent precedence, rounding and geometry. Browser UI and local model inference still require end-to-end testing on a device.
